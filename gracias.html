@@ -57,15 +57,15 @@ async function poll() {
   }
   if (!r.ok && r.code === "order") { document.getElementById("title").textContent = "No encontramos ese pedido"; document.getElementById("lead").textContent = r.message || ""; return; }
   if (++tries < 60) { setTimeout(poll, 4000); msg.textContent = tries > 5 ? "Todavía esperando la confirmación de Mercado Pago…" : ""; }
-  else { msg.className = "msg err"; msg.innerHTML = 'El pago todavía figura pendiente (por ejemplo, un pago en efectivo tarda más). Volvé a abrir esta página más tarde, o escribinos a <a href="mailto:josiasbongiovanni@gmail.com" style="text-decoration:underline">soporte</a> con este número de pedido: ' + wsEsc(order); }
+  else { msg.className = "msg err"; msg.innerHTML = 'El pago todavía figura pendiente (por ejemplo, un pago en efectivo tarda más). Volvé a abrir esta página más tarde, o escribinos por <a href="https://wa.me/5493413415578?text=Hola%20JB%20Producciones%2C%20vengo%20de%20la%20web%20de%20Worship%20Sounds" target="_blank" rel="noopener" style="text-decoration:underline">WhatsApp (+54 9 341 341-5578)</a> con este número de pedido: ' + wsEsc(order); }
 }
 if (!order) { document.getElementById("title").textContent = "Falta el número de pedido"; document.getElementById("lead").textContent = ""; } else poll();
 document.getElementById("copy").onclick = (e) => { e.preventDefault(); navigator.clipboard.writeText(document.getElementById("key").textContent); e.target.textContent = "¡Copiada!"; };
 </script>
 <footer>
   <div class="wrap">
-    <div>© 2026 Worship Sounds · Josias Bongiovanni</div>
-    <nav><a href="creditos.html">Créditos y licencias</a><a href="terminos.html">Términos y licencia de uso</a><a href="privacidad.html">Privacidad</a><a href="mailto:josiasbongiovanni@gmail.com">Soporte</a><a href="https://wa.me/5493413415578?text=Hola%20JB%20Producciones%2C%20vengo%20de%20la%20web%20de%20Worship%20Sounds" target="_blank" rel="noopener">WhatsApp JB Producciones</a></nav>
+    <div>© 2026 Worship Sounds</div>
+    <nav><a href="creditos.html">Créditos y licencias</a><a href="terminos.html">Términos y licencia de uso</a><a href="privacidad.html">Privacidad</a><a href="https://wa.me/5493413415578?text=Hola%20JB%20Producciones%2C%20vengo%20de%20la%20web%20de%20Worship%20Sounds" target="_blank" rel="noopener">Soporte por WhatsApp</a></nav>
   </div>
 </footer>
 <a class="wa-float" href="https://wa.me/5493413415578?text=Hola%20JB%20Producciones%2C%20vengo%20de%20la%20web%20de%20Worship%20Sounds" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp a JB Producciones">
