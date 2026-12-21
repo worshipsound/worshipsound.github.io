@@ -6,7 +6,7 @@
   <title>Comprar · Worship Sounds</title>
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="style.css?v=wa1">
-  <script src="licencias.js?v=2"></script>
+  <script src="licencias.js?v=3"></script>
 </head>
 <body>
 <header>
@@ -19,7 +19,7 @@
   <div class="wrap">
     <div class="eyebrow">Comprar</div>
     <h1>Elegí qué querés</h1>
-    <p class="lead">Todos los programas se prueban gratis durante <b>3 meses</b>, completos. Después, elegí: el plan mensual con todo, o comprar para siempre lo que uses. El pago es con <b>Mercado Pago</b> (tarjeta, débito o dinero en cuenta), en pesos al dólar oficial del día.</p>
+    <p class="lead">Pagás <b>una sola vez</b> y es tuyo <b>para siempre</b>, sin cuotas. Worship DAW se puede probar gratis 3 meses antes de comprarlo. El pago es con <b>Mercado Pago</b> (tarjeta, débito o dinero en cuenta), en pesos al dólar oficial del día.</p>
     <div class="plans" id="plans"></div>
     <div class="form">
       <div id="chosen" style="font-weight:700;margin-bottom:12px"></div>
@@ -32,13 +32,13 @@
   </div>
 </section>
 <script>
-let chosen = new URLSearchParams(location.search).get("p") || "all";
-if (!WS_PRODUCTS.some((p) => p.id === chosen)) chosen = "all";
+let chosen = new URLSearchParams(location.search).get("p") || "daw";
+if (!WS_PRODUCTS.some((p) => p.id === chosen)) chosen = "daw";
 let ars = {};
 function render() {
   const el = document.getElementById("plans");
   el.innerHTML = WS_PRODUCTS.map((p) => `
-    <button class="plan ${p.id === "all" ? "big" : ""} ${p.id === chosen ? "sel" : ""}" data-id="${p.id}">
+    <button class="plan ${p.id === "daw" ? "big" : ""} ${p.id === chosen ? "sel" : ""}" data-id="${p.id}">
       <h3>${wsEsc(p.name)}</h3><p>${wsEsc(p.desc)}</p>
       <div class="amt">USD ${p.usd}${p.kind === "subscription" ? " / mes" : ""}<small>${ars[p.id] ? "≈ " + wsPesos(ars[p.id]) + (p.kind === "subscription" ? " por mes" : "") : (p.kind === "subscription" ? "" : "para siempre")}</small></div>
     </button>`).join("");

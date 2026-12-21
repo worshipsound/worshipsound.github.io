@@ -3,8 +3,7 @@
 const WS_SERVER = "https://wydayvywmqulnofvjcmr.supabase.co/functions/v1";
 
 const WS_PRODUCTS = [
-  { id: "all", name: "Plan mensual: todo", usd: 25, kind: "subscription", desc: "Worship DAW y todos los plugins mientras dure el plan. Se cobra cada mes; lo cancelás cuando quieras." },
-  { id: "daw", name: "Worship DAW", usd: 99, kind: "perpetual", desc: "El programa para grabar, editar y mezclar, para siempre." },
+  { id: "daw", name: "Worship DAW", usd: 99, kind: "perpetual", desc: "El programa para grabar, editar y mezclar, para siempre. Probalo 3 meses gratis antes." },
   { id: "vocal-rack", name: "Worship Vocal Rack", usd: 25, kind: "perpetual", desc: "Cadena completa para voces." },
   { id: "vocal-tuner", name: "Worship Vocal Tuner", usd: 25, kind: "perpetual", desc: "Afinación automática y nota por nota." },
   { id: "choir", name: "WorshipChoir", usd: 25, kind: "perpetual", desc: "El coro de la congregación desde una sola voz." },
