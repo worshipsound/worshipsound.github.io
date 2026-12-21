@@ -186,3 +186,10 @@ footer nav { gap: 18px; }
   color: var(--gold); font-weight: 800; font-size: 32px; box-shadow: 0 0 40px rgba(233, 183, 92, 0.35); }
 .daw-head b { display: block; font-size: 30px; background: linear-gradient(180deg, var(--gold-hi), #c98a33); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .daw-head small { color: var(--dim); font-size: 14px; letter-spacing: 0.08em; }
+
+/* Botón flotante de WhatsApp (JB Producciones) */
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:1000;display:flex;align-items:center;gap:8px;
+  padding:12px 18px 12px 14px;border-radius:999px;background:#25D366;color:#fff;font-weight:600;
+  text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .15s ease,box-shadow .15s ease}
+.wa-float:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.4)}
+@media (max-width:600px){.wa-float span{display:none}.wa-float{padding:14px}}
