@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Estadísticas · Worship Sounds</title>
+  <link rel="stylesheet" href="style.css?v=wa1">
+  <style>
+    .st-wrap{max-width:960px;margin:0 auto;padding:40px 20px 80px}
+    .st-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:24px}
+    .st-tabs button{background:#11151d;border:1px solid #252c3a;color:#b5bccb;border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
+    .st-tabs button.on{border-color:#e9b75c;color:#f8dc9c}
+    .st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+    .st-card{background:#11151d;border:1px solid #252c3a;border-radius:16px;padding:18px}
+    .st-card .n{font-size:40px;font-weight:700;color:#eef1f6;line-height:1.1}
+    .st-card .l{color:#b5bccb;margin-top:6px}
+    .st-card .h{color:#8a93a5;font-size:13px;margin-top:4px}
+    .st-card.gold .n{color:#f8dc9c}
+    .st-funnel{margin-top:28px}
+    .st-bar{display:flex;align-items:center;gap:12px;margin:8px 0}
+    .st-bar span:first-child{width:190px;color:#b5bccb}
+    .st-bar .b{height:22px;background:linear-gradient(90deg,#b9792b,#e9b75c);border-radius:6px;min-width:2px}
+    .st-list{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+    .st-list table{width:100%;border-collapse:collapse}
+    .st-list td{padding:6px 0;border-bottom:1px solid #1b2130;color:#b5bccb}
+    .st-list td:last-child{text-align:right;color:#eef1f6}
+    .st-login{max-width:420px;margin:80px auto;padding:0 20px;text-align:center}
+    .st-login input{width:100%;padding:14px;border-radius:12px;border:1px solid #252c3a;background:#0d1017;color:#eef1f6;font:inherit;margin:16px 0}
+    .st-err{color:#ff8a8a;min-height:22px}
+  </style>
+</head>
+<body>
+  <div id="login" class="st-login" hidden>
+    <h1>Estadísticas</h1>
+    <p>Pegá tu clave de licencia de administrador (la que empieza con WS-).</p>
+    <input id="key" placeholder="WS-XXXX-XXXX-XXXX" autocomplete="off">
+    <button class="btn btn-gold" id="go">Entrar</button>
+    <p class="st-err" id="err"></p>
+  </div>
+  <div id="panel" class="st-wrap" hidden>
+    <div class="st-head">
+      <h1>Estadísticas de la web</h1>
+      <div class="st-tabs" id="tabs">
+        <button data-d="1">Hoy</button><button data-d="7">7 días</button><button data-d="30" class="on">30 días</button><button data-d="0">Todo</button>
+      </div>
+    </div>
+    <div class="st-grid" id="cards"></div>
+    <div class="st-funnel st-card"><h3>Del que entra al que compra</h3><div id="funnel"></div></div>
+    <div class="st-list" id="lists"></div>
+    <p style="margin-top:30px;color:#8a93a5;font-size:13px">Se cuenta a cada persona una sola vez por navegador. No se guardan datos personales. <a href="#" id="out">Salir</a></p>
+  </div>
+<script>
+const API = "https://wydayvywmqulnofvjcmr.supabase.co/functions/v1/ws-stats";
+const $ = (id) => document.getElementById(id);
+let days = 30;
+const fmt = (n) => Number(n).toLocaleString("es-AR");
+async function load() {
+  const key = localStorage.getItem("ws_admin");
+  if (!key) { $("login").hidden = false; $("panel").hidden = true; return; }
+  const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key, days }) }).then((r) => r.json()).catch(() => ({ ok: false, message: "No se pudo conectar." }));
+  if (!r.ok) { localStorage.removeItem("ws_admin"); $("login").hidden = false; $("panel").hidden = true; $("err").textContent = r.message || "Clave incorrecta."; return; }
+  $("login").hidden = true; $("panel").hidden = false;
+  const soloMiran = Math.max(0, r.visitantes - r.compras);
+  $("cards").innerHTML = [
+    ["Personas que entraron", r.visitantes, fmt(r.paginas_vistas) + " páginas vistas"],
+    ["Solo miraron", soloMiran, "entraron y no compraron"],
+    ["Compraron", r.compras, "USD " + fmt(r.ingresos_usd), "gold"],
+    ["Descargaron algo", r.descargaron, "bajaron una prueba o plugin gratis"],
+  ].map(([l, n, h, c]) => `<div class="st-card ${c || ""}"><div class="n">${fmt(n)}</div><div class="l">${l}</div><div class="h">${h}</div></div>`).join("");
+  const steps = [["Entraron a la web", r.visitantes], ["Descargaron", r.descargaron], ["Tocaron «Comprar»", r.tocaron_comprar], ["Abrieron la página de compra", r.entraron_a_comprar], ["Empezaron a pagar", r.pedidos_iniciados], ["Compraron", r.compras]];
+  const max = Math.max(1, r.visitantes);
+  $("funnel").innerHTML = steps.map(([l, n]) => `<div class="st-bar"><span>${l}</span><div class="b" style="width:${Math.round(60 * n / max)}%"></div><span>${fmt(n)}</span></div>`).join("");
+  const table = (t, rows) => `<div class="st-card"><h3>${t}</h3><table>${rows.length ? rows.map(([a, b]) => `<tr><td>${a}</td><td>${fmt(b)}</td></tr>`).join("") : "<tr><td>Todavía nada</td><td></td></tr>"}</table></div>`;
+  $("lists").innerHTML = table("Compras por producto", r.compras_por_producto) + table("Descargas por producto", r.descargas_por_producto) + table("De dónde vienen", r.de_donde_vienen) + table("Personas por día", r.por_dia.slice(-14).reverse());
+}
+$("go").onclick = () => { const k = $("key").value.trim(); if (k) { localStorage.setItem("ws_admin", k); $("err").textContent = ""; load(); } };
+$("out").onclick = (e) => { e.preventDefault(); localStorage.removeItem("ws_admin"); load(); };
+$("tabs").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; days = Number(b.dataset.d); [...$("tabs").children].forEach((x) => x.classList.toggle("on", x === b)); load(); };
+load();
+</script>
+</body>
+</html>
