@@ -24,12 +24,13 @@
       <div>Tu clave de licencia:</div>
       <div class="keybox" id="key"></div>
       <a class="btn btn-gold btn-small" href="#" id="copy">Copiar la clave</a>
+      <a class="btn btn-ghost btn-small" href="#" id="save">Descargar la clave</a>
       <ol class="steps">
         <li>Abrí el programa (o el plugin dentro de tu DAW).</li>
         <li>Tocá la etiqueta de la licencia, abajo a la izquierda (<b>PRUEBA</b> o <b>ACTIVAR LICENCIA</b>).</li>
         <li>Pegá la clave y tocá <b>ACTIVAR</b>. Necesita internet solo para activarse.</li>
       </ol>
-      <p class="note">Guardá esta clave: es tu licencia. Sirve en 2 computadoras; podés liberar una desde <a href="mi-licencia.html" style="text-decoration:underline">Mi licencia</a>. Te la mostramos también a <span id="email"></span> si nos escribís.</p>
+      <p class="note"><b>Guardá esta clave ahora: no la enviamos por email.</b> Sirve en 2 computadoras; podés liberar una desde <a href="mi-licencia.html" style="text-decoration:underline">Mi licencia</a>. Si la perdés, escribinos por WhatsApp con el comprobante de pago. Compra a nombre de <span id="email"></span>.</p>
     </div>
     <div class="msg" id="msg"></div>
   </div>
@@ -61,6 +62,15 @@ async function poll() {
 }
 if (!order) { document.getElementById("title").textContent = "Falta el número de pedido"; document.getElementById("lead").textContent = ""; } else poll();
 document.getElementById("copy").onclick = (e) => { e.preventDefault(); navigator.clipboard.writeText(document.getElementById("key").textContent); e.target.textContent = "¡Copiada!"; };
+document.getElementById("save").onclick = (e) => {
+  e.preventDefault();
+  const text = "Worship Sounds - tu licencia\r\n\r\nProducto: " + document.getElementById("lead").textContent + "\r\nClave: " + document.getElementById("key").textContent + "\r\nPedido: " + order + "\r\n\r\nSirve en 2 computadoras. No la compartas.\r\n";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+  a.download = "Worship Sounds - licencia.txt";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
 </script>
 <footer>
   <div class="wrap">
