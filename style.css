@@ -193,3 +193,16 @@ footer nav { gap: 18px; }
   text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .15s ease,box-shadow .15s ease}
 .wa-float:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.4)}
 @media (max-width:600px){.wa-float span{display:none}.wa-float{padding:14px}}
+
+/* ---------- videos ---------- */
+.shot { position: relative; display: block; }
+.shot img { display: block; width: 100%; }
+.play {
+  position: absolute; right: 12px; bottom: 12px; padding: 9px 16px; border-radius: 999px;
+  background: rgba(9, 11, 16, 0.86); border: 1px solid var(--gold); color: #fff; font-size: 13.5px; font-weight: 700; text-decoration: none;
+}
+.play:hover, .play:focus-visible { background: var(--gold); color: #090b10; }
+.video-box { margin: auto; padding: 0; border: 0; background: transparent; overflow: visible; }
+.video-box::backdrop { background: rgba(4, 5, 8, 0.86); }
+.video-box video { display: block; height: min(84vh, 160vw); aspect-ratio: 9 / 16; border-radius: 16px; background: #000; }
+.video-close { position: absolute; top: -14px; right: -14px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--gold); background: #090b10; color: #fff; font-size: 17px; cursor: pointer; z-index: 1; }
