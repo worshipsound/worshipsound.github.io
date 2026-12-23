@@ -2,6 +2,11 @@
 // Guarda solo un número al azar en este navegador para no contar dos veces a la misma persona.
 (function () {
   if (location.hostname === "localhost") return;   // pruebas: no se cuentan
+  // Los dispositivos del dueño no se cuentan: se marcan solos al entrar a estadisticas.html (o abriendo la web con ?nocontar=1).
+  try {
+    if (new URLSearchParams(location.search).get("nocontar") === "1") localStorage.setItem("ws_no", "1");
+    if (localStorage.getItem("ws_no") || localStorage.getItem("ws_admin")) return;
+  } catch (e) {}
   var TRACK = "https://wydayvywmqulnofvjcmr.supabase.co/functions/v1/ws-track";
   var v;
   try { v = localStorage.getItem("ws_v"); if (!v) { v = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); localStorage.setItem("ws_v", v); } }

@@ -48,7 +48,7 @@
     <div class="st-grid" id="cards"></div>
     <div class="st-funnel st-card"><h3>Del que entra al que compra</h3><div id="funnel"></div></div>
     <div class="st-list" id="lists"></div>
-    <p style="margin-top:30px;color:#8a93a5;font-size:13px">Se cuenta a cada persona una sola vez por navegador. No se guardan datos personales. <a href="#" id="out">Salir</a></p>
+    <p style="margin-top:30px;color:#8a93a5;font-size:13px">Se cuenta a cada persona una sola vez por navegador. No se guardan datos personales. Las visitas desde este dispositivo no se cuentan. <a href="#" id="out">Salir</a></p>
   </div>
 <script>
 const API = "https://wydayvywmqulnofvjcmr.supabase.co/functions/v1/ws-stats";
@@ -60,6 +60,7 @@ async function load() {
   if (!key) { $("login").hidden = false; $("panel").hidden = true; return; }
   const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key, days }) }).then((r) => r.json()).catch(() => ({ ok: false, message: "No se pudo conectar." }));
   if (!r.ok) { localStorage.removeItem("ws_admin"); $("login").hidden = false; $("panel").hidden = true; $("err").textContent = r.message || "Clave incorrecta."; return; }
+  localStorage.setItem("ws_no", "1");   // este dispositivo es del dueño: sus visitas no se cuentan
   $("login").hidden = true; $("panel").hidden = false;
   const soloMiran = Math.max(0, r.visitantes - r.compras);
   $("cards").innerHTML = [
